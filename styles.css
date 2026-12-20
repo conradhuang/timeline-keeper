@@ -832,6 +832,16 @@ body {
   margin: 0;
 }
 
+.inline-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  color: var(--accent-strong);
+}
+
 /* Author Card */
 .author-card {
   padding: clamp(28px, 5vw, 44px);

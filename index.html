@@ -286,9 +286,16 @@
           </details>
 
           <details>
-            <summary>手機重新開機後，需要重新配對或手動操作嗎？</summary>
+            <summary>啟用前或設定完成後，需要開啟「USB 偵錯」嗎？可以關掉嗎？</summary>
             <div class="details-body">
-              <p>不需要重新配對！只要已完成首次配對並取得永久自啟權限，手機重開機並連上 Wi-Fi 後，TimelineKeeper 會自動恢復並執行解鎖。若因系統更新等異常導致失敗，也會立刻發送通知提醒你。</p>
+              <p><strong>從頭到尾都不需要開啟「USB 偵錯」！</strong>TimelineKeeper 是直接透過手機內建的「無線偵錯」配對與運作，不需要接電腦、也不用開 USB 偵錯；如果你原本就沒開，完全不用打開；如果原本開著，也可以安心關掉。唯一要保持開啟的是最上方的「<strong>開發人員選項</strong>」總開關（關掉會重置配對）。</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>手機重新開機之後，還要自己手動按一次解鎖嗎？</summary>
+            <div class="details-body">
+              <p><strong>一般情況下不需要！</strong>只要已完成首次無線偵錯配對並自動取得永久自啟權限，手機重新開機後一旦連上 Wi-Fi，TimelineKeeper 就會自動在背景恢復並補打一針。若因系統更新或少數機型限制導致自動恢復失敗，系統也會立即發送高優先級通知提醒你點一下處理。</p>
             </div>
           </details>
 
@@ -310,6 +317,13 @@
             <summary>TimelineKeeper 安全嗎？會上傳我的定位或 Google 帳號嗎？</summary>
             <div class="details-body">
               <p>所有解鎖步驟都在你的手機本機完成，TimelineKeeper 不會存取你的 Google 帳號、密碼或任何定位紀錄，也沒有廣告與分析追蹤器。連網功能僅用於「檢查新版本更新」（可自行決定是否開啟）。</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>使用上遇到問題或有功能建議，要去哪裡回報？</summary>
+            <div class="details-body">
+              <p>歡迎前往公開 GitHub 倉庫 <a class="inline-link" href="https://github.com/conradhuang/timeline-keeper/issues" target="_blank" rel="noopener noreferrer">conradhuang/timeline-keeper/issues</a> 開立 Issue 回報問題或許願新功能！回報時建議順手附上你的<strong>手機型號與系統版本</strong>（例如 vivo OriginOS / 小米 HyperOS），並到 App 的「執行紀錄 → 複製全部紀錄」貼上日誌，能讓我更快幫你排查。</p>
             </div>
           </details>
         </div>
@@ -347,6 +361,9 @@
                 <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
               </svg>
               GitHub（@conradhuang）
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/conradhuang/timeline-keeper/issues" target="_blank" rel="noopener noreferrer">
+              問題回報與建議
             </a>
             <button type="button" class="btn btn-secondary" id="copy-page-url">
               複製本頁連結分享
