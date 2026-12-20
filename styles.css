@@ -362,6 +362,16 @@ body {
   box-shadow: 0 14px 30px rgba(26, 115, 232, 0.36);
 }
 
+.btn-coffee {
+  background: linear-gradient(135deg, #ea580c, #c2410c);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(234, 88, 12, 0.28);
+}
+
+.btn-coffee:hover {
+  box-shadow: 0 14px 30px rgba(234, 88, 12, 0.36);
+}
+
 .btn-secondary {
   background: var(--bg-surface);
   color: var(--text-primary);
