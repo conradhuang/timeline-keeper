@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+
+  <title>TimelineKeeper｜陸版 Android 免 Root Google 地圖時間軸保活工具</title>
+  <meta name="description" content="專為陸版 Android 手機（vivo OriginOS、小米 HyperOS、realme 等）打造的免 Root Google 地圖時間軸自動保活工具。無需額外輔助 App、自動補針、異常推播提醒，100% 本機運作零隱私外洩。">
+  <meta property="og:title" content="TimelineKeeper｜陸版 Android 免 Root Google 地圖時間軸保活工具">
+  <meta property="og:description" content="一次完成無線偵錯配對，自動維持 Google 地圖時間軸記錄。不常駐、不耗電、不回傳定位資料，由獨立開發者 Conrad Huang 免費打造。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://conradhuang.github.io/timeline-keeper/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="TimelineKeeper 首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path d="M12 2.5C7.86 2.5 4.5 5.86 4.5 10c0 5.36 6.45 10.26 6.72 10.46a1.3 1.3 0 0 0 1.56 0C13.05 20.26 19.5 15.36 19.5 10c0-4.14-3.36-7.5-7.5-7.5Zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">TimelineKeeper</span>
+        <span class="version-pill">v3.0.3</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主要導覽">
+        <a href="#features">特色</a>
+        <a href="#setup">上手步驟</a>
+        <a href="#how-it-works">原理與機型</a>
+        <a href="#faq">常見問題</a>
+        <a href="#author">關於作者</a>
+      </nav>
+
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切換深淺色主題">
+        <span class="theme-option theme-to-dark">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="sr-only">切換為深色主題</span>
+        </span>
+        <span class="theme-option theme-to-light">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span class="sr-only">切換為淺色主題</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Android 11+ 免 Root・100% 本機運作・免費無廣告
+          </div>
+          <h1>
+            讓陸版 Android 手機，<br>
+            <span class="gradient-text">穩穩記錄每一趟 Google 地圖足跡。</span>
+          </h1>
+          <p class="hero-lead">
+            <strong>TimelineKeeper</strong> 是專為台灣與海外華人使用的陸版 Android 手機打造的免 Root 時間軸保活工具。一次完成無線偵錯配對，即可自動定時維持解鎖、連回 Wi-Fi 自動恢復，並在異常時即時推播提醒，從此不再漏記重要旅程。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#setup">3 步驟快速上手</a>
+            <a class="btn btn-secondary" href="#author">認識作者與聯絡</a>
+          </div>
+
+          <ul class="hero-metrics" aria-label="核心規格摘要">
+            <li>
+              <span class="metric-value">0</span>
+              <span class="metric-label">額外輔助 App 需求</span>
+            </li>
+            <li>
+              <span class="metric-value">3 秒</span>
+              <span class="metric-label">自動補針並還原畫面</span>
+            </li>
+            <li>
+              <span class="metric-value">100%</span>
+              <span class="metric-label">本機執行不回傳隱私</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Clean Device Preview -->
+        <div class="hero-visual" aria-label="TimelineKeeper 應用程式畫面預覽">
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="mock-header">
+                <span class="mock-title">TimelineKeeper</span>
+                <span class="mock-pill">v3.0.3</span>
+              </div>
+              <div class="mock-hero-card">
+                <span class="mock-badge">系統就緒</span>
+                <p class="mock-card-title">無線偵錯已配對完成</p>
+                <p class="mock-card-desc">已取得永久自啟權限！連上 Wi-Fi 即自動補針，目前每 6 小時定時保活中。</p>
+                <span class="mock-card-btn">立即一鍵解鎖</span>
+              </div>
+              <div class="mock-checklist">
+                <p class="mock-list-title">環境檢查清單</p>
+                <ul>
+                  <li><span class="check-ok" aria-hidden="true">✓</span> 1. 已完成無線偵錯配對</li>
+                  <li><span class="check-ok" aria-hidden="true">✓</span> 2. 已取得自動開啟無線偵錯永久權限</li>
+                  <li><span class="check-ok" aria-hidden="true">✓</span> 3. 已允許通知權限（異常主動推播）</li>
+                  <li><span class="check-ok" aria-hidden="true">✓</span> 4. 已啟用定時補針（每 6 小時＋Wi-Fi 自救）</li>
+                </ul>
+              </div>
+              <div class="mock-cta">立即一鍵解鎖 Google 地圖時間軸</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">FEATURES</p>
+          <h2>把繁瑣步驟化繁為簡，長輩也能安心使用</h2>
+          <p class="section-desc">針對陸版系統嚴格的背景管理重新設計，拋棄容易斷線的背景常駐架構，改以精準、輕量、全自動的方式守護時間軸。</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>免 Root・零外掛依賴</h3>
+            <p>不需解鎖 Bootloader、不需刷機，也不用額外安裝複雜的第三方權限工具。只需照著圖文教學配對一次手機內建的「無線偵錯」，即可獨立運作。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>用完即走・不怕殺後台</h3>
+            <p>排程觸發時才瞬間連線執行：暫時切換顯示寬度、重啟地圖服務完成初始化，約 4 秒後立即安全還原原字體大小並斷開，陸版系統怎麼清後台都不怕。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+            </div>
+            <h3>Wi-Fi 自動恢復與開機保活</h3>
+            <p>白天外出使用 4G/5G 時完全不受打擾；一回到家、公司或手機重開機連上 Wi-Fi，系統便會自動醒來補打一針，省心免手動操作。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <h3>斷線異常主動推播提醒</h3>
+            <p>若遇到設定被重置、配對失效，或連續超過 18 小時未能連上 Wi-Fi 補針，App 會主動發送高優先級警示通知，並於恢復成功後自動清除。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>100% 本機執行・重視隱私</h3>
+            <p>所有解鎖指令與執行紀錄皆只存在於你的手機本機，不追蹤定位、不收集帳號、無任何廣告或商業追蹤 SDK，近 7 天紀錄可隨時檢視與清除。</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>App 內自動偵測一鍵更新</h3>
+            <p>啟動或從背景回到前景時自動檢查新版，顯示完整更新說明並提供同簽章覆蓋安裝，升級後完整保留所有排程參數、配對金鑰與執行紀錄。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Setup -->
+    <section class="section section-alt" id="setup">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">QUICK START</p>
+          <h2>只要 3 步驟，約 3 分鐘就能完成</h2>
+          <p class="section-desc">App 內建完整長輩友善圖文教學與系統捷徑按鈕，第一次設定也能一次成功。</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3>開啟「開發人員選項」</h3>
+            <p>進入手機「設定 → 關於手機 → 版本資訊」，連續快速點擊「軟體版本號」（小米為 OS 版本）7 下，開啟開發者模式並保持開啟。</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3>通知欄快速配對無線偵錯</h3>
+            <p>連上 Wi-Fi 後，點 App 內的「通知欄配對」前往「無線偵錯 → 使用配對碼配對裝置」。<strong>停在配對碼畫面不動</strong>，直接從螢幕頂端下拉通知欄輸入 6 位數配對碼送出。</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3>一鍵解鎖並開啟定時保活</h3>
+            <p>按下「立即一鍵解鎖 Google 地圖時間軸」，等待約 4 秒畫面自動還原，開啟 Google 地圖確認時間軸可用，再開啟「每 6 小時＋螢幕關閉時自動補針」即可！</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- How it works & Compatibility -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">HOW IT WORKS</p>
+          <h2>運作原理與支援機型說明</h2>
+          <p class="section-desc">透明公開每一個步驟的技術原理與已知限制，讓你安心了解工具在手機上做了什麼。</p>
+        </div>
+
+        <div class="two-col">
+          <article class="editorial-card">
+            <h3>為什麼這招能解鎖時間軸？</h3>
+            <p>Google 地圖與 Google Play 服務（GMS）會針對部分陸版機型（螢幕最小寬度小於 600 dp 的手機）鎖定「時間軸」入口，顯示「無法在這類裝置上開啟時間軸」。</p>
+            <p>然而只要在它們啟動初始化的瞬間，讓系統暫時回報平板等級的顯示寬度（預設 <code>640 dp</code>），服務就會放行開啟官方時間軸。TimelineKeeper 透過系統無線偵錯授權自動完成以下流程：</p>
+            <ul class="clean-list">
+              <li>記錄你原本的顯示密度設定</li>
+              <li>暫時切換顯示寬度至 <code>640 dp</code> 並重啟 Google 地圖與 GMS</li>
+              <li>等待約 4 秒完成裝置判定後，<strong>保證自動還原回原本字體大小</strong></li>
+            </ul>
+          </article>
+
+          <article class="editorial-card">
+            <h3>適用範圍與注意事項</h3>
+            <div class="compat-group">
+              <span class="compat-tag compat-ok">已實測支援（內建 GMS 框架）</span>
+              <p>vivo / iQOO（OriginOS）、小米 / Redmi（HyperOS / MIUI）、realme 等多款陸版 Android 11 以上手機。</p>
+            </div>
+            <div class="compat-group">
+              <span class="compat-tag compat-warn">可能不適用</span>
+              <p>無原生 GMS 框架的華為機型，以及部分系統層限制較嚴格的 OPPO（ColorOS）機型。</p>
+            </div>
+            <div class="compat-group">
+              <span class="compat-tag compat-info">使用須知</span>
+              <p>過去未開啟時間軸期間的歷史行程無法自動補回，成功解鎖後才會開始記錄新的足跡。此機制仰賴 Google 現行判斷邏輯，未來仍可能隨官方更新調整。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <p class="section-kicker">FAQ</p>
+          <h2>常見問題</h2>
+          <p class="section-desc">整理大家最常遇到的設定細節與日常疑問。</p>
+        </div>
+
+        <div class="accordion">
+          <details>
+            <summary>設定完成後，出門關掉 Wi-Fi、只用 4G / 5G 會有影響嗎？</summary>
+            <div class="details-body">
+              <p>完全沒關係！Google 地圖時間軸解鎖後通常可以維持 1～2 天以上。出門在外只有行動網路時，TimelineKeeper 會自動排程等待；只要你回家、到公司或連上任一 Wi-Fi，就會自動補打一針維持解鎖。</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>手機重新開機後，需要重新配對或手動操作嗎？</summary>
+            <div class="details-body">
+              <p>不需要重新配對！只要已完成首次配對並取得永久自啟權限，手機重開機並連上 Wi-Fi 後，TimelineKeeper 會自動恢復並執行解鎖。若因系統更新等異常導致失敗，也會立刻發送通知提醒你。</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>為什麼配對時要使用「通知欄配對」，不能直接按返回鍵輸入？</summary>
+            <div class="details-body">
+              <p>Android 系統的「使用配對碼配對裝置」彈窗只有在開啟狀態下，該組 6 位數配對碼才有效；一旦按返回鍵關閉彈窗，系統就會立刻讓配對碼失效。因此請停留在配對碼畫面不動，直接從螢幕最上方下拉通知欄輸入即可一次配對成功。</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>執行自動補針時，手機畫面會突然縮放干擾我使用嗎？</summary>
+            <div class="details-body">
+              <p>不會！定時排程預設開啟「<strong>僅在螢幕關閉時執行</strong>」，偵測到你正在使用手機時會自動略過並稍後重試，等手機待機休眠時才會靜默完成補針並還原顯示密度。</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>TimelineKeeper 安全嗎？會上傳我的定位或 Google 帳號嗎？</summary>
+            <div class="details-body">
+              <p>所有解鎖步驟都在你的手機本機完成，TimelineKeeper 不會存取你的 Google 帳號、密碼或任何定位紀錄，也沒有廣告與分析追蹤器。連網功能僅用於「檢查新版本更新」（可自行決定是否開啟）。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Author / Bio Section -->
+    <section class="section" id="author">
+      <div class="container">
+        <div class="author-card">
+          <div class="author-header">
+            <div class="author-avatar" aria-hidden="true">CH</div>
+            <div>
+              <p class="section-kicker">ABOUT THE CREATOR</p>
+              <h2>Conrad Huang</h2>
+              <p class="author-role">獨立開發者・工程師・日常實用工具作者</p>
+            </div>
+          </div>
+
+          <div class="author-body">
+            <p>
+              哈囉！我是 <strong>Conrad Huang</strong>，一位喜歡親自動手解決生活中各種科技小痛點的軟體工程師與獨立開發者。
+            </p>
+            <p>
+              當初自己入手陸版 Android 手機時，也因為 Google 地圖時間軸無法使用而折騰許久；後來將社群實測有效的 640 dp 免 Root 解法，打磨成自動化、免常駐、連長輩都能看懂圖文教學的 <strong>TimelineKeeper</strong>，希望能幫助同樣喜歡保存旅程足跡的朋友省下反覆設定的時間。
+            </p>
+            <p>
+              除了 TimelineKeeper，我也持續打造自架閱讀器、跨裝置效率工具與 AI 自動化小專案，並將實用的免費工具分享給社群。
+            </p>
+          </div>
+
+          <div class="author-links">
+            <a class="btn btn-primary" href="https://github.com/conradhuang" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              GitHub（@conradhuang）
+            </a>
+            <button type="button" class="btn btn-secondary" id="copy-page-url">
+              複製本頁連結分享
+            </button>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand"><strong>TimelineKeeper</strong>・Built with care by Conrad Huang</p>
+      <p class="footer-credits">
+        特別感謝開源專案 <code>libadb-android</code>、<code>Shizuku</code> 以及社群玩家分享陸版手機實測解法。本頁僅供軟體介紹與使用指南參考。
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
