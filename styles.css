@@ -318,7 +318,13 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 36px;
+  margin-bottom: 12px;
+}
+
+.download-meta {
+  margin: 0 0 28px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
 }
 
 .btn {
